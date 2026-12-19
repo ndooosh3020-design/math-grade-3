@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تدريب رياضيات ثالث متوسط</title>
+<style>
+body{font-family:Tahoma,Arial;background:#fff7e8;margin:0;padding:20px;color:#333}
+.wrap{max-width:700px;margin:auto}
+h1{text-align:center;color:#7c3aed}
+.sub{text-align:center;background:#fef3c7;border:2px solid #f59e0b;border-radius:20px;padding:12px;font-weight:bold}
+.q{background:#fff;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 4px 14px #0001}
+.opt{display:block;width:100%;text-align:right;margin:8px 0;padding:13px;border:2px solid #e9d5ff;background:#faf5ff;border-radius:14px;font-size:17px}
+.correct{background:#bbf7d0!important;border-color:#22c55e!important}
+.wrong{background:#fbcfe8!important;border-color:#ec4899!important}
+#score{position:sticky;bottom:10px;background:#7c3aed;color:#fff;text-align:center;padding:15px;border-radius:18px;font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>⭐ تدريب رياضيات<br>الصف الثالث المتوسط</h1>
+<p class="sub">للتدريب والمراجعة فقط، ولا يُغني عن كتاب الطالب</p>
+<div id="quiz"></div>
+<div id="score">الدرجة: 0 / 15</div>
+</div>
+<script>
+const Q=[
+["حل المعادلة: ٢س + ٦ = ١٤",["س = ٣","س = ٤","س = ٥","س = ١٠"],1],
+["ميل المستقيم ص = ٣س - ٥ هو",["-٥","٣","٥","-٣"],1],
+["إذا كانت د(س)= س² - ١ فإن د(٣) =",["٥","٦","٨","١٠"],2],
+["حل النظام: س+ص=٧ ، س-ص=٣",["(٢،٥)","(٥،٢)","(٤،٣)","(٣،٤)"],1],
+["قيمة ٢³ × ٢² =",["٢⁵","٢⁶","٤⁵","٢¹"],0],
+["تبسيط: (س⁵)² =",["س⁷","س¹⁰","س³","٢س⁵"],1],
+["الجذر التربيعي لـ ١٤٤ هو",["١١","١٢","١٤","٧٢"],1],
+["حل: |س - ٢| = ٥",["س=٧ فقط","س=-٣ فقط","س=٧ أو س=-٣","لا يوجد حل"],2],
+["المتتابعة ٣، ٧، ١١، ١٥ أساسها",["٣","٤","٧","١١"],1],
+["إذا كان احتمال حدث ٠٫٣ فإن احتمال متممته",["٠٫٣","٠٫٦","٠٫٧","١"],2],
+["تحليل س² - ٩ =",["(س-٣)(س+٣)","(س-٩)(س+١)","(س-٣)²","لا يحلل"],0],
+["نقطة تقاطع ص = ٢س + ٤ مع محور الصادات",["(٠،٢)","(٠،٤)","(٤،٠)","(-٢،٠)"],1],
+["حل المتباينة: س - ٤ > ٦",["س > ٢","س > ١٠","س < ١٠","س > -٢"],1],
+["قيمة المميز للمعادلة س²+٢س+١=٠",["٠","٤","٨","-٤"],0],
+["حجم مكعب طول حرفه ٤ سم =",["١٦ سم³","٣٢ سم³","٦٤ سم³","١٢ سم³"],2]
+];
+let score=0,answered=0;
+const box=document.getElementById('quiz');
+Q.forEach((item,i)=>{
+ let d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${item[0]}</h3>`;
+ item[1].forEach((op,j)=>{
+  let b=document.createElement('button');b.className='opt';b.textContent=op;
+  b.onclick=()=>{
+   if(d.dataset.done)return;d.dataset.done=1;answered++;
+   if(j===item[2]){b.classList.add('correct');score++}
+   else{b.classList.add('wrong');d.children[item[2]+1].classList.add('correct')}
+   document.getElementById('score').textContent=
+   answered===Q.length?`انتهيتِ 🎉 درجتك: ${score} / ${Q.length}`:`الدرجة: ${score} / ${Q.length}`;
+  };
+  d.appendChild(b);
+ });
+ box.appendChild(d);
+});
+</script>
+</body>
+</html>
